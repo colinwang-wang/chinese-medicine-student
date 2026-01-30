@@ -2,12 +2,16 @@
 
 一个专为小学1-3年级（6-9岁）小朋友设计的中医药文化学习游戏。
 
-## 功能特色
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![Platform](https://img.shields.io/badge/Platform-Web%20%7C%20iPad-blue.svg)](https://github.com/wallwind/chinese-medicine-student)
+
+## ✨ 功能特色
 
 ### 核心功能
-- 🧩 **20种中药材拼图游戏** - 将中药材图片分割成9块，拖拽拼接
+- 🧩 **20种中药材拼图游戏** - 将中药材图片分割成拼图，拖拽拼接
 - 📚 **中药材知识图鉴** - 展示已解锁的中药材信息
 - 🏆 **成就徽章系统** - 根据完成情况解锁不同等级徽章
+- 🎮 **三个难度等级** - 简单(4宫格)、中等(6宫格)、困难(9宫格)
 - ⏱️ **游戏计时功能** - 记录每次拼图用时
 - 💾 **进度自动保存** - 使用localStorage保存游戏进度
 
@@ -15,11 +19,22 @@
 - 🎬 拼对后播放庆祝动画和科普介绍
 - 🎵 拖拽、成功、错误等音效反馈
 - 💡 提示功能可查看完整图片
+- 📱 完美支持iPad触摸操作
+- 🌐 PWA支持，可添加到主屏幕
 - 📱 响应式设计，支持手机和平板
 
-## 中药材列表
+## 🎮 难度等级
+
+| 难度 | 拼图数 | 网格 | 适合年龄 | 完成时间 |
+|------|--------|------|----------|----------|
+| 😊 简单 | 4块 | 2×2 | 6-7岁 | 1-3分钟 |
+| 🤔 中等 | 6块 | 2×3 | 7-8岁 | 3-5分钟 |
+| 😎 困难 | 9块 | 3×3 | 8-9岁 | 5-10分钟 |
+
+## 🌿 中药材列表
 
 包含20种常见中药材：
+
 1. 枸杞 - 明目养肝
 2. 菊花 - 清热降火
 3. 金银花 - 清热解毒
@@ -41,133 +56,127 @@
 19. 桑葚 - 滋阴补血
 20. 罗汉果 - 清肺止咳
 
-## 如何使用
+## 🚀 快速开始
 
-### 快速开始
+### 在电脑上使用
 
-1. **生成中药材图片**
-   
-   在浏览器中打开 `create_simple_images.html`，页面会自动生成并下载20张中药材图片。
-   
+1. **克隆项目**
    ```bash
-   # 在浏览器中打开
-   open create_simple_images.html
-   ```
-   
-   图片会自动下载到您的下载文件夹，请将它们移动到项目的 `images` 目录中。
-
-2. **运行游戏**
-   
-   在浏览器中打开 `index.html` 即可开始游戏！
-   
-   ```bash
-   open index.html
+   git clone git@github.com:wallwind/chinese-medicine-student.git
+   cd chinese-medicine-student
    ```
 
-### 方法一：使用自动生成的图片（推荐）
+2. **启动本地服务器**
+   ```bash
+   ./start_server.sh
+   ```
+   
+   或者：
+   ```bash
+   python3 -m http.server 8000
+   ```
 
-项目包含了一个图片生成工具 `create_simple_images.html`，可以自动生成所有中药材的彩色图片：
+3. **打开浏览器**
+   
+   访问 `http://localhost:8000`
 
-1. 在浏览器中打开 `create_simple_images.html`
-2. 页面会自动生成20张图片并触发下载
-3. 将下载的图片移动到 `images` 文件夹
-4. 打开 `index.html` 开始游戏
+### 在iPad上使用
 
-**注意：** 如果浏览器阻止了多个文件下载，请在浏览器设置中允许该网站的多个下载，或者右键点击页面上显示的图片选择"另存为"。
+1. **在Mac上启动服务器**
+   ```bash
+   ./start_for_ipad.sh
+   ```
 
-### 方法二：使用真实中药材照片
+2. **在iPad的Safari中访问显示的地址**
+   
+   例如：`http://192.168.1.100:8000`
 
-如果您有真实的中药材照片，可以替换 `images` 文件夹中的图片：
+3. **添加到主屏幕（可选）**
+   - 点击分享按钮 📤
+   - 选择"添加到主屏幕"
+   - 像App一样使用！
 
-#### 创建图片文件夹
-```bash
-mkdir images
+详细说明请查看 [iPad使用指南.md](iPad使用指南.md)
+
+## 📱 设备支持
+
+### 浏览器
+- ✅ Chrome/Edge (推荐)
+- ✅ Firefox
+- ✅ Safari
+- ✅ 移动端浏览器
+
+### 设备
+- 💻 桌面电脑
+- 📱 iPad (完美支持触摸)
+- 📱 iPhone
+- 📱 Android平板/手机
+
+## 🛠️ 技术栈
+
+- **前端框架：** 纯HTML/CSS/JavaScript
+- **图片处理：** Canvas API
+- **音效：** Web Audio API
+- **数据存储：** LocalStorage
+- **触摸支持：** Touch Events API
+- **PWA：** Web App Manifest
+
+## 📂 项目结构
+
+```
+chinese-medicine-student/
+├── index.html              # 游戏主页面
+├── style.css              # 样式文件
+├── script.js              # 游戏逻辑
+├── images/                # 中药材图片
+│   ├── gouqi.jpg
+│   ├── juhua.jpg
+│   └── ...
+├── start_server.sh        # 启动脚本
+├── start_for_ipad.sh      # iPad启动脚本
+├── test_images.html       # 图片测试页面
+├── create_simple_images.html  # 图片生成工具
+└── 文档/
+    ├── 使用说明.md
+    ├── iPad使用指南.md
+    ├── 难度等级说明.md
+    └── 更新日志.md
 ```
 
-#### 添加中药材图片
-在 `images` 文件夹中添加以下图片（建议尺寸：400x400像素）：
-
-- gouqi.jpg (枸杞)
-- juhua.jpg (菊花)
-- jinyinhua.jpg (金银花)
-- chenpi.jpg (陈皮)
-- gancao.jpg (甘草)
-- hongzao.jpg (红枣)
-- renshen.jpg (人参)
-- danggui.jpg (当归)
-- huangqi.jpg (黄芪)
-- shanzha.jpg (山楂)
-- yimi.jpg (薏米)
-- lianzi.jpg (莲子)
-- baihe.jpg (百合)
-- guiyuan.jpg (桂圆)
-- fuling.jpg (茯苓)
-- shanyao.jpg (山药)
-- bohe.jpg (薄荷)
-- meiguihua.jpg (玫瑰花)
-- sangshen.jpg (桑葚)
-- luohanguo.jpg (罗汉果)
-
-#### 修改图片路径
-在 `script.js` 中，将每个中药材的 `imageUrl` 改为：
-```javascript
-imageUrl: 'images/gouqi.jpg'  // 枸杞
-imageUrl: 'images/juhua.jpg'  // 菊花
-// ... 以此类推
-```
-
-## 技术特点
-
-- 纯HTML + CSS + JavaScript实现
-- 无需服务器，可直接在浏览器运行
-- 使用Canvas API处理图片和拼图切割
-- 使用Web Audio API生成音效
-- 使用localStorage保存游戏进度
-- 响应式设计，适配各种屏幕尺寸
-
-## 浏览器兼容性
-
-- Chrome/Edge (推荐)
-- Firefox
-- Safari
-- 移动端浏览器
-
-## 设计理念
-
-### 适合儿童的设计
-- 🎨 明亮温暖的卡通风格
-- 👆 大按钮易于点击
-- 🔤 拼音辅助阅读
-- 📝 简短有趣的科普语言
-- 🎮 拖拽式交互，操作简单
-
-### 配色方案
-- 绿色 - 代表草药和健康
-- 黄色 - 代表成功和快乐
-- 蓝色 - 代表知识和学习
-- 紫色渐变 - 营造温馨氛围
-
-## 教育价值
+## 🎓 教育价值
 
 通过游戏化的方式：
-- 认识常见中药材
-- 了解中药材的基本功效
-- 培养观察力和认知能力
-- 传播中医药文化知识
-- 激发对传统文化的兴趣
+- ✅ 认识常见中药材
+- ✅ 了解中药材的基本功效
+- ✅ 培养观察力和认知能力
+- ✅ 传播中医药文化知识
+- ✅ 激发对传统文化的兴趣
 
-## 许可证
+## 📖 文档
 
-本项目仅供学习和教育使用。
+- [使用说明](使用说明.md) - 详细使用指南
+- [iPad使用指南](iPad使用指南.md) - iPad专用说明
+- [难度等级说明](难度等级说明.md) - 三个难度详解
+- [更新日志](更新日志.md) - 版本更新记录
+- [快速开始](快速开始.txt) - 快速入门指南
 
-## 图片来源说明
+## 🤝 贡献
 
-当前使用的是占位图片服务（picsum.photos），建议替换为真实的中药材图片以获得更好的教育效果。
+欢迎提交Issue和Pull Request！
 
-可以从以下渠道获取中药材图片：
-- 公共领域图片库
-- 创意共享授权图片
-- 自行拍摄的中药材照片
-- 购买商业授权图片
+## 📄 许可证
 
-请确保使用的图片符合版权要求。
+本项目采用 MIT 许可证 - 详见 [LICENSE](LICENSE) 文件
+
+## 🙏 致谢
+
+- 感谢所有为中医药文化传播做出贡献的人
+- 感谢开源社区提供的技术支持
+
+## 📧 联系方式
+
+如有问题或建议，请提交Issue或联系项目维护者。
+
+---
+
+**让我们一起传播中医药文化，培养小朋友的学习兴趣！** 🌿✨
