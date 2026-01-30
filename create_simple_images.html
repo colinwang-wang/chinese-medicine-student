@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>生成中药材图片</title>
+</head>
+<body>
+    <h1>正在生成中药材图片...</h1>
+    <div id="status"></div>
+    <div id="images" style="display: flex; flex-wrap: wrap; gap: 10px;"></div>
+
+    <script>
+        const herbsData = [
+            {name: '枸杞', icon: '🔴', color: '#FF6B6B', file: 'gouqi.jpg'},
+            {name: '菊花', icon: '🌼', color: '#FFD93D', file: 'juhua.jpg'},
+            {name: '金银花', icon: '🌺', color: '#95E1D3', file: 'jinyinhua.jpg'},
+            {name: '陈皮', icon: '🍊', color: '#FFA500', file: 'chenpi.jpg'},
+            {name: '甘草', icon: '🌱', color: '#8BC34A', file: 'gancao.jpg'},
+            {name: '红枣', icon: '🫘', color: '#C44569', file: 'hongzao.jpg'},
+            {name: '人参', icon: '🌿', color: '#D4A574', file: 'renshen.jpg'},
+            {name: '当归', icon: '🌾', color: '#B8956A', file: 'danggui.jpg'},
+            {name: '黄芪', icon: '🟡', color: '#E8C547', file: 'huangqi.jpg'},
+            {name: '山楂', icon: '🔴', color: '#E74C3C', file: 'shanzha.jpg'},
+            {name: '薏米', icon: '⚪', color: '#F5E6D3', file: 'yimi.jpg'},
+            {name: '莲子', icon: '🟢', color: '#A8D5BA', file: 'lianzi.jpg'},
+            {name: '百合', icon: '🤍', color: '#F8F4E6', file: 'baihe.jpg'},
+            {name: '桂圆', icon: '🟤', color: '#8B4513', file: 'guiyuan.jpg'},
+            {name: '茯苓', icon: '⚪', color: '#E8DCC4', file: 'fuling.jpg'},
+            {name: '山药', icon: '🟫', color: '#C9A88A', file: 'shanyao.jpg'},
+            {name: '薄荷', icon: '🌿', color: '#98D8C8', file: 'bohe.jpg'},
+            {name: '玫瑰花', icon: '🌹', color: '#E91E63', file: 'meiguihua.jpg'},
+            {name: '桑葚', icon: '🫐', color: '#4A148C', file: 'sangshen.jpg'},
+            {name: '罗汉果', icon: '🟤', color: '#8D6E63', file: 'luohanguo.jpg'},
+        ];
+
+        function hexToRgb(hex) {
+            const result = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex);
+            return result ? {
+                r: parseInt(result[1], 16),
+                g: parseInt(result[2], 16),
+                b: parseInt(result[3], 16)
+            } : null;
+        }
+
+        function createHerbImage(herb) {
+            const canvas = document.createElement('canvas');
+            canvas.width = 400;
+            canvas.height = 400;
+            const ctx = canvas.getContext('2d');
+
+            const rgb = hexToRgb(herb.color);
+            
+            // 绘制渐变背景
+            const gradient = ctx.createLinearGradient(0, 0, 400, 400);
+            gradient.addColorStop(0, herb.color);
+            gradient.addColorStop(1, `rgb(${rgb.r * 0.7}, ${rgb.g * 0.7}, ${rgb.b * 0.7})`);
+            ctx.fillStyle = gradient;
+            ctx.fillRect(0, 0, 400, 400);
+
+            // 添加纹理点
+            for (let i = 0; i < 50; i++) {
+                ctx.fillStyle = `rgba(255, 255, 255, ${Math.random() * 0.2})`;
+                ctx.beginPath();
+                ctx.arc(
+                    Math.random() * 400,
+                    Math.random() * 400,
+                    Math.random() * 15 + 5,
+                    0,
+                    Math.PI * 2
+                );
+                ctx.fill();
+            }
+
+            // 绘制装饰圆圈
+            ctx.strokeStyle = 'rgba(255, 255, 255, 0.3)';
+            ctx.lineWidth = 3;
+            [150, 120, 90].forEach(radius => {
+                ctx.beginPath();
+                ctx.arc(200, 200, radius, 0, Math.PI * 2);
+                ctx.stroke();
+            });
+
+            // 绘制大图标
+            ctx.font = 'bold 150px Arial';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.shadowColor = 'rgba(0, 0, 0, 0.3)';
+            ctx.shadowBlur = 10;
+            ctx.shadowOffsetX = 5;
+            ctx.shadowOffsetY = 5;
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.9)';
+            ctx.fillText(herb.icon, 200, 200);
+
+            // 绘制四角小图标
+            ctx.font = 'bold 50px Arial';
+            ctx.shadowBlur = 5;
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.6)';
+            [[60, 60], [340, 60], [60, 340], [340, 340]].forEach(([x, y]) => {
+                ctx.fillText(herb.icon, x, y);
+            });
+
+            // 绘制底部标签
+            ctx.shadowBlur = 0;
+            ctx.shadowOffsetX = 0;
+            ctx.shadowOffsetY = 0;
+            ctx.fillStyle = 'rgba(0, 0, 0, 0.7)';
+            ctx.fillRect(0, 340, 400, 60);
+
+            // 绘制中药材名称
+            ctx.font = 'bold 40px "Microsoft YaHei", "PingFang SC", sans-serif';
+            ctx.fillStyle = 'white';
+            ctx.fillText(herb.name, 200, 370);
+
+            // 在左右两侧添加小图标
+            ctx.font = '35px Arial';
+            ctx.fillText(herb.icon, 60, 370);
+            ctx.fillText(herb.icon, 340, 370);
+
+            return canvas;
+        }
+
+        async function generateImages() {
+            const statusDiv = document.getElementById('status');
+            const imagesDiv = document.getElementById('images');
+            
+            for (let i = 0; i < herbsData.length; i++) {
+                const herb = herbsData[i];
+                statusDiv.textContent = `正在生成 ${herb.name} (${i + 1}/${herbsData.length})...`;
+                
+                const canvas = createHerbImage(herb);
+                
+                // 显示预览
+                const img = document.createElement('img');
+                img.src = canvas.toDataURL('image/jpeg', 0.95);
+                img.style.width = '150px';
+                img.style.border = '2px solid #ddd';
+                img.title = herb.name;
+                imagesDiv.appendChild(img);
+
+                // 创建下载链接
+                const link = document.createElement('a');
+                link.href = canvas.toDataURL('image/jpeg', 0.95);
+                link.download = herb.file;
+                link.textContent = `下载 ${herb.name}`;
+                link.style.display = 'block';
+                link.style.marginBottom = '10px';
+                
+                // 自动下载
+                link.click();
+                
+                // 等待一小会儿，避免浏览器阻止多个下载
+                await new Promise(resolve => setTimeout(resolve, 200));
+            }
+            
+            statusDiv.innerHTML = `<h2 style="color: green;">✓ 完成！已生成 ${herbsData.length} 张图片</h2>
+                <p>图片已自动下载到您的下载文件夹，请将它们移动到项目的 images 目录中。</p>
+                <p>如果浏览器阻止了自动下载，请右键点击下方图片选择"另存为"。</p>`;
+        }
+
+        // 页面加载后自动开始生成
+        window.onload = () => {
+            setTimeout(generateImages, 1000);
+        };
+    </script>
+</body>
+</html>

@@ -1,0 +1,776 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-touch-callout: none;
+    -webkit-user-select: none;
+    user-select: none;
+}
+
+body {
+    font-family: 'Microsoft YaHei', '微软雅黑', Arial, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+    touch-action: pan-y;
+}
+
+/* 背景装饰 */
+.bg-decoration {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: 
+        radial-gradient(circle at 20% 30%, rgba(255, 255, 255, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 80% 70%, rgba(255, 255, 255, 0.1) 0%, transparent 50%);
+    pointer-events: none;
+    z-index: 0;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+    position: relative;
+    z-index: 1;
+}
+
+/* 头部样式 */
+.header {
+    background: white;
+    border-radius: 20px;
+    padding: 20px 30px;
+    margin-bottom: 20px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+}
+
+.title {
+    font-size: 2.5em;
+    color: #4CAF50;
+    text-align: center;
+    margin-bottom: 15px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.user-info {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.badge-display {
+    background: linear-gradient(135deg, #FFD700, #FFA500);
+    padding: 10px 20px;
+    border-radius: 25px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    box-shadow: 0 4px 10px rgba(255, 165, 0, 0.3);
+}
+
+.badge-icon {
+    font-size: 1.5em;
+}
+
+.badge-text {
+    color: white;
+    font-weight: bold;
+    font-size: 1.1em;
+}
+
+.progress-display {
+    background: #2196F3;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 25px;
+    font-size: 1.1em;
+    box-shadow: 0 4px 10px rgba(33, 150, 243, 0.3);
+}
+
+/* 主内容区 */
+.main-content, .game-content, .knowledge-content {
+    background: white;
+    border-radius: 20px;
+    padding: 30px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+}
+
+.welcome-section {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.welcome-section h2 {
+    color: #4CAF50;
+    font-size: 2em;
+    margin-bottom: 10px;
+}
+
+.pinyin {
+    color: #999;
+    font-size: 0.9em;
+    margin-bottom: 10px;
+}
+
+.intro {
+    color: #666;
+    font-size: 1.2em;
+}
+
+/* 中药材网格 */
+.herb-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.herb-card {
+    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    border-radius: 15px;
+    padding: 20px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: 3px solid transparent;
+    position: relative;
+    overflow: hidden;
+}
+
+.herb-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+    border-color: #4CAF50;
+}
+
+.herb-card.completed {
+    background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+    border-color: #FFD700;
+}
+
+.herb-card.completed::after {
+    content: '✓';
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: #4CAF50;
+    color: white;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 1.2em;
+}
+
+.herb-icon {
+    font-size: 4em;
+    margin-bottom: 10px;
+}
+
+.herb-card h3 {
+    color: #333;
+    font-size: 1.5em;
+    margin-bottom: 5px;
+}
+
+.herb-card .pinyin {
+    font-size: 0.85em;
+    color: #666;
+    margin-bottom: 10px;
+}
+
+.herb-card p {
+    color: #666;
+    font-size: 0.95em;
+}
+
+/* 大按钮 */
+.big-button {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
+    padding: 15px 40px;
+    font-size: 1.3em;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 6px 15px rgba(102, 126, 234, 0.4);
+    display: block;
+    margin: 0 auto;
+    font-weight: bold;
+}
+
+.big-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(102, 126, 234, 0.6);
+}
+
+.big-button:active {
+    transform: translateY(-1px);
+}
+
+/* 游戏界面 */
+.game-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.back-btn {
+    background: #f44336;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 25px;
+    cursor: pointer;
+    font-size: 1.1em;
+    transition: all 0.3s ease;
+}
+
+.back-btn:hover {
+    background: #d32f2f;
+    transform: scale(1.05);
+}
+
+.game-header h2 {
+    color: #4CAF50;
+    font-size: 2em;
+}
+
+.timer {
+    background: #2196F3;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 25px;
+    font-size: 1.2em;
+    font-weight: bold;
+}
+
+.game-area {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.puzzle-container {
+    background: #f5f5f5;
+    border: 3px dashed #4CAF50;
+    border-radius: 15px;
+    padding: 10px;
+    display: grid;
+    gap: 5px;
+}
+
+/* 4宫格 (2x2) - 简单 */
+.puzzle-container.grid-4 {
+    grid-template-columns: repeat(2, 1fr);
+    width: 300px;
+    height: 300px;
+}
+
+/* 6宫格 (2x3) - 中等 */
+.puzzle-container.grid-6 {
+    grid-template-columns: repeat(2, 1fr);
+    width: 300px;
+    height: 450px;
+}
+
+/* 9宫格 (3x3) - 困难 */
+.puzzle-container.grid-9 {
+    grid-template-columns: repeat(3, 1fr);
+    width: 400px;
+    height: 400px;
+}
+
+.puzzle-slot {
+    background: white;
+    border: 2px solid #ddd;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.puzzle-slot.filled {
+    border-color: #4CAF50;
+}
+
+.pieces-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 20px;
+    background: #f9f9f9;
+    border-radius: 15px;
+    max-width: 450px;
+    min-height: 400px;
+    align-content: flex-start;
+}
+
+.puzzle-piece {
+    width: 120px;
+    height: 120px;
+    cursor: grab;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    background-size: cover;
+    background-repeat: no-repeat;
+    position: relative;
+    touch-action: none;
+}
+
+.puzzle-piece:hover {
+    transform: scale(1.05);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+}
+
+.puzzle-piece:active {
+    cursor: grabbing;
+    transform: scale(0.95);
+}
+
+.hint-section {
+    text-align: center;
+}
+
+.hint-btn {
+    background: #FF9800;
+    color: white;
+    border: none;
+    padding: 12px 30px;
+    border-radius: 25px;
+    cursor: pointer;
+    font-size: 1.1em;
+    transition: all 0.3s ease;
+}
+
+.hint-btn:hover {
+    background: #F57C00;
+    transform: scale(1.05);
+}
+
+/* 知识库 */
+.knowledge-header {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.knowledge-header h2 {
+    color: #4CAF50;
+    font-size: 2em;
+}
+
+.knowledge-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+}
+
+.knowledge-card {
+    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    border-radius: 15px;
+    padding: 20px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.knowledge-card.locked {
+    opacity: 0.5;
+    filter: grayscale(100%);
+}
+
+.knowledge-card-header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+.knowledge-card-icon {
+    font-size: 3em;
+}
+
+.knowledge-card-title h3 {
+    color: #333;
+    font-size: 1.5em;
+    margin-bottom: 5px;
+}
+
+.knowledge-card-content p {
+    color: #666;
+    line-height: 1.6;
+    margin-bottom: 10px;
+}
+
+.knowledge-card-content strong {
+    color: #4CAF50;
+}
+
+/* 弹窗 */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    animation: fadeIn 0.3s ease;
+}
+
+.modal-content {
+    background: white;
+    border-radius: 20px;
+    padding: 40px;
+    max-width: 600px;
+    max-height: 90vh;
+    overflow-y: auto;
+    position: relative;
+    animation: slideUp 0.3s ease;
+}
+
+.success-modal {
+    text-align: center;
+}
+
+.celebration {
+    font-size: 5em;
+    animation: bounce 0.6s ease infinite;
+}
+
+.success-modal h2 {
+    color: #4CAF50;
+    font-size: 2em;
+    margin: 20px 0;
+}
+
+.herb-info {
+    background: #f5f5f5;
+    border-radius: 15px;
+    padding: 20px;
+    margin: 20px 0;
+    text-align: left;
+}
+
+.herb-info h3 {
+    color: #4CAF50;
+    font-size: 1.8em;
+    margin-bottom: 10px;
+}
+
+.herb-info p {
+    color: #666;
+    line-height: 1.8;
+    margin-bottom: 10px;
+    font-size: 1.1em;
+}
+
+.animation-container {
+    margin: 20px 0;
+    min-height: 150px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 4em;
+    animation: float 2s ease-in-out infinite;
+}
+
+.hint-modal {
+    text-align: center;
+}
+
+.hint-modal h3 {
+    color: #4CAF50;
+    font-size: 1.8em;
+    margin-bottom: 20px;
+}
+
+.hint-modal img {
+    max-width: 100%;
+    border-radius: 15px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+.close-btn {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: #f44336;
+    color: white;
+    border: none;
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 1.2em;
+    transition: all 0.3s ease;
+}
+
+.close-btn:hover {
+    background: #d32f2f;
+    transform: rotate(90deg);
+}
+
+/* 隐藏类 */
+.hidden {
+    display: none !important;
+}
+
+/* 动画 */
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes slideUp {
+    from {
+        transform: translateY(50px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-20px); }
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+    .title {
+        font-size: 1.8em;
+    }
+    
+    .herb-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .difficulty-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .puzzle-container.grid-4 {
+        width: 250px;
+        height: 250px;
+    }
+    
+    .puzzle-container.grid-6 {
+        width: 250px;
+        height: 375px;
+    }
+    
+    .puzzle-container.grid-9 {
+        width: 300px;
+        height: 300px;
+    }
+    
+    .puzzle-piece {
+        width: 90px !important;
+        height: 90px !important;
+    }
+    
+    .game-area {
+        flex-direction: column;
+    }
+    
+    .modal-content {
+        margin: 20px;
+        padding: 25px;
+    }
+}
+
+/* iPad 横屏优化 */
+@media (min-width: 768px) and (max-width: 1024px) {
+    .container {
+        max-width: 95%;
+    }
+    
+    .herb-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .difficulty-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+    
+    .game-area {
+        justify-content: space-around;
+    }
+}
+
+/* iPad 竖屏优化 */
+@media (min-width: 768px) and (max-width: 1024px) and (orientation: portrait) {
+    .herb-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .difficulty-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .game-area {
+        flex-direction: column;
+        align-items: center;
+    }
+}
+
+/* 大屏幕优化 */
+@media (min-width: 1025px) {
+    .herb-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+    
+    .difficulty-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+
+/* 难度选择界面 */
+.difficulty-content {
+    background: white;
+    border-radius: 20px;
+    padding: 30px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+}
+
+.difficulty-header {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.difficulty-header h2 {
+    color: #4CAF50;
+    font-size: 2em;
+}
+
+.current-herb-display {
+    text-align: center;
+    margin-bottom: 30px;
+    padding: 20px;
+    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    border-radius: 15px;
+}
+
+.herb-icon-large {
+    font-size: 5em;
+    margin-bottom: 10px;
+}
+
+.current-herb-display h3 {
+    color: #333;
+    font-size: 2em;
+    margin: 0;
+}
+
+.difficulty-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+.difficulty-card {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-radius: 15px;
+    padding: 30px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+    color: white;
+}
+
+.difficulty-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 30px rgba(102, 126, 234, 0.4);
+}
+
+.difficulty-card:nth-child(1) {
+    background: linear-gradient(135deg, #84fab0 0%, #8fd3f4 100%);
+}
+
+.difficulty-card:nth-child(2) {
+    background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+}
+
+.difficulty-card:nth-child(3) {
+    background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);
+}
+
+.difficulty-icon {
+    font-size: 4em;
+    margin-bottom: 15px;
+}
+
+.difficulty-card h3 {
+    font-size: 1.8em;
+    margin: 10px 0;
+}
+
+.difficulty-desc {
+    font-size: 1.2em;
+    margin: 10px 0;
+    font-weight: bold;
+}
+
+.difficulty-detail {
+    font-size: 1em;
+    opacity: 0.9;
+    margin: 10px 0;
+}
+
+.difficulty-badge {
+    margin-top: 15px;
+    font-size: 1.5em;
+}
+
+.difficulty-display {
+    background: #FF9800;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 25px;
+    font-size: 1.1em;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.difficulty-label {
+    font-weight: normal;
+}
+
+.difficulty-value {
+    font-weight: bold;
+}

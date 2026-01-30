@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="中药材拼图">
+    <title>中药材拼图乐园 - 小小中医药博士</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- 背景装饰 -->
+    <div class="bg-decoration"></div>
+    
+    <!-- 主容器 -->
+    <div class="container">
+        <!-- 头部 -->
+        <header class="header">
+            <h1 class="title">🌿 中药材拼图乐园 🌿</h1>
+            <div class="user-info">
+                <div class="badge-display">
+                    <span class="badge-icon">🏆</span>
+                    <span class="badge-text">小小中医药博士</span>
+                </div>
+                <div class="progress-display">
+                    <span>已完成：<strong id="completedCount">0</strong>/20</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- 主界面 -->
+        <div class="main-content" id="mainMenu">
+            <div class="welcome-section">
+                <h2>欢迎来到中药材世界！</h2>
+                <p class="pinyin">huān yíng lái dào zhōng yào cái shì jiè</p>
+                <p class="intro">让我们一起认识神奇的中药材吧～</p>
+            </div>
+
+            <div class="herb-grid" id="herbGrid">
+                <!-- 中药材卡片将通过JS动态生成 -->
+            </div>
+
+            <button class="big-button knowledge-btn" onclick="showKnowledge()">
+                📚 我的中药材图鉴
+            </button>
+        </div>
+
+        <!-- 难度选择界面 -->
+        <div class="difficulty-content hidden" id="difficultyContent">
+            <div class="difficulty-header">
+                <button class="back-btn" onclick="backToMenuFromDifficulty()">← 返回</button>
+                <h2>选择难度</h2>
+            </div>
+
+            <div class="current-herb-display">
+                <div class="herb-icon-large" id="difficultyHerbIcon">🔴</div>
+                <h3 id="difficultyHerbName">枸杞</h3>
+            </div>
+
+            <div class="difficulty-grid">
+                <div class="difficulty-card" onclick="startGameWithDifficulty('easy')">
+                    <div class="difficulty-icon">😊</div>
+                    <h3>简单</h3>
+                    <p class="difficulty-desc">4宫格 (2×2)</p>
+                    <p class="difficulty-detail">适合初学者</p>
+                    <div class="difficulty-badge easy">⭐</div>
+                </div>
+
+                <div class="difficulty-card" onclick="startGameWithDifficulty('medium')">
+                    <div class="difficulty-icon">🤔</div>
+                    <h3>中等</h3>
+                    <p class="difficulty-desc">6宫格 (2×3)</p>
+                    <p class="difficulty-detail">有点挑战</p>
+                    <div class="difficulty-badge medium">⭐⭐</div>
+                </div>
+
+                <div class="difficulty-card" onclick="startGameWithDifficulty('hard')">
+                    <div class="difficulty-icon">😎</div>
+                    <h3>困难</h3>
+                    <p class="difficulty-desc">9宫格 (3×3)</p>
+                    <p class="difficulty-detail">高手挑战</p>
+                    <div class="difficulty-badge hard">⭐⭐⭐</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 游戏界面 -->
+        <div class="game-content hidden" id="gameContent">
+            <div class="game-header">
+                <button class="back-btn" onclick="backToMenu()">← 返回</button>
+                <h2 id="currentHerbName">枸杞</h2>
+                <div class="difficulty-display" id="currentDifficulty">
+                    <span class="difficulty-label">难度：</span>
+                    <span class="difficulty-value">简单</span>
+                </div>
+                <div class="timer">⏱️ <span id="timer">00:00</span></div>
+            </div>
+
+            <div class="game-area">
+                <div class="puzzle-container" id="puzzleContainer">
+                    <!-- 拼图区域 -->
+                </div>
+                <div class="pieces-container" id="piecesContainer">
+                    <!-- 拼图碎片 -->
+                </div>
+            </div>
+
+            <div class="hint-section">
+                <button class="hint-btn" onclick="showHint()">💡 查看完整图片</button>
+            </div>
+        </div>
+
+        <!-- 知识库界面 -->
+        <div class="knowledge-content hidden" id="knowledgeContent">
+            <div class="knowledge-header">
+                <button class="back-btn" onclick="backToMenu()">← 返回</button>
+                <h2>📚 我的中药材图鉴</h2>
+            </div>
+
+            <div class="knowledge-grid" id="knowledgeGrid">
+                <!-- 知识卡片将通过JS动态生成 -->
+            </div>
+        </div>
+
+        <!-- 成功弹窗 -->
+        <div class="modal hidden" id="successModal">
+            <div class="modal-content success-modal">
+                <div class="celebration">🎉</div>
+                <h2>太棒了！拼图成功！</h2>
+                <div class="herb-info" id="herbInfo">
+                    <!-- 中药材信息 -->
+                </div>
+                <div class="animation-container" id="animationContainer">
+                    <!-- 动画区域 -->
+                </div>
+                <button class="big-button" onclick="closeSuccessModal()">继续探索</button>
+            </div>
+        </div>
+
+        <!-- 提示弹窗 -->
+        <div class="modal hidden" id="hintModal">
+            <div class="modal-content hint-modal">
+                <button class="close-btn" onclick="closeHint()">✕</button>
+                <h3>完整图片</h3>
+                <img id="hintImage" src="" alt="提示图片">
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

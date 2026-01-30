@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>测试图片加载</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .image-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        .image-item {
+            background: white;
+            padding: 10px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        .image-item img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 4px;
+        }
+        .image-item h3 {
+            margin: 10px 0 5px 0;
+            color: #333;
+        }
+        .image-item p {
+            margin: 0;
+            color: #666;
+            font-size: 0.9em;
+        }
+        .status {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 0.8em;
+            margin-top: 5px;
+        }
+        .status.success {
+            background: #4CAF50;
+            color: white;
+        }
+        .status.error {
+            background: #f44336;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <h1>中药材图片加载测试</h1>
+    <p>检查所有图片是否能正常加载...</p>
+    
+    <div class="image-grid" id="imageGrid"></div>
+
+    <script>
+        const herbs = [
+            {name: '枸杞', file: 'gouqi.jpg'},
+            {name: '菊花', file: 'juhua.jpg'},
+            {name: '金银花', file: 'jinyinhua.jpg'},
+            {name: '陈皮', file: 'chenpi.jpg'},
+            {name: '甘草', file: 'gancao.jpg'},
+            {name: '红枣', file: 'hongzao.jpg'},
+            {name: '人参', file: 'renshen.jpg'},
+            {name: '当归', file: 'danggui.jpg'},
+            {name: '黄芪', file: 'huangqi.jpg'},
+            {name: '山楂', file: 'shanzha.jpg'},
+            {name: '薏米', file: 'yimi.jpg'},
+            {name: '莲子', file: 'lianzi.jpg'},
+            {name: '百合', file: 'baihe.jpg'},
+            {name: '桂圆', file: 'guiyuan.jpg'},
+            {name: '茯苓', file: 'fuling.jpg'},
+            {name: '山药', file: 'shanyao.jpg'},
+            {name: '薄荷', file: 'bohe.jpg'},
+            {name: '玫瑰花', file: 'meiguihua.jpg'},
+            {name: '桑葚', file: 'sangshen.jpg'},
+            {name: '罗汉果', file: 'luohanguo.jpg'}
+        ];
+
+        const grid = document.getElementById('imageGrid');
+
+        herbs.forEach(herb => {
+            const item = document.createElement('div');
+            item.className = 'image-item';
+            
+            const img = document.createElement('img');
+            img.src = `images/${herb.file}`;
+            img.alt = herb.name;
+            
+            const title = document.createElement('h3');
+            title.textContent = herb.name;
+            
+            const filename = document.createElement('p');
+            filename.textContent = herb.file;
+            
+            const status = document.createElement('span');
+            status.className = 'status';
+            status.textContent = '加载中...';
+            
+            img.onload = () => {
+                status.className = 'status success';
+                status.textContent = '✓ 加载成功';
+            };
+            
+            img.onerror = () => {
+                status.className = 'status error';
+                status.textContent = '✗ 加载失败';
+                img.style.display = 'none';
+            };
+            
+            item.appendChild(img);
+            item.appendChild(title);
+            item.appendChild(filename);
+            item.appendChild(status);
+            
+            grid.appendChild(item);
+        });
+    </script>
+</body>
+</html>
