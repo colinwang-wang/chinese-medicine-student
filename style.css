@@ -123,6 +123,25 @@ body {
     font-size: 1.2em;
 }
 
+/* 随机选择区域 */
+.random-select-section {
+    text-align: center;
+    margin: 30px 0;
+}
+
+.random-select-section .random-btn {
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    box-shadow: 0 6px 15px rgba(245, 87, 108, 0.4);
+    animation: pulse 2s ease-in-out infinite;
+    font-size: 1.4em;
+    padding: 18px 50px;
+}
+
+.random-select-section .random-btn:hover {
+    box-shadow: 0 8px 20px rgba(245, 87, 108, 0.6);
+    transform: translateY(-3px) scale(1.05);
+}
+
 /* 中药材网格 */
 .herb-grid {
     display: grid;
@@ -171,6 +190,26 @@ body {
     font-size: 1.2em;
 }
 
+/* 随机选择时的高亮动画 */
+.herb-card.random-highlight {
+    animation: randomHighlight 0.15s ease-in-out;
+    border-color: #f5576c;
+    box-shadow: 0 0 30px rgba(245, 87, 108, 0.8);
+    transform: scale(1.1);
+    z-index: 10;
+}
+
+@keyframes randomHighlight {
+    0%, 100% {
+        transform: scale(1.1);
+        box-shadow: 0 0 30px rgba(245, 87, 108, 0.8);
+    }
+    50% {
+        transform: scale(1.15);
+        box-shadow: 0 0 40px rgba(245, 87, 108, 1);
+    }
+}
+
 .herb-icon {
     font-size: 4em;
     margin-bottom: 10px;
@@ -199,7 +238,6 @@ body {
     gap: 20px;
     justify-content: center;
     flex-wrap: wrap;
-    margin-top: 30px;
 }
 
 .big-button {
@@ -223,16 +261,6 @@ body {
 
 .big-button:active {
     transform: translateY(-1px);
-}
-
-.random-btn {
-    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
-    box-shadow: 0 6px 15px rgba(245, 87, 108, 0.4);
-    animation: pulse 2s ease-in-out infinite;
-}
-
-.random-btn:hover {
-    box-shadow: 0 8px 20px rgba(245, 87, 108, 0.6);
 }
 
 .knowledge-btn {
@@ -619,6 +647,16 @@ body {
     
     .herb-grid {
         grid-template-columns: 1fr;
+    }
+    
+    .random-select-section {
+        margin: 20px 0;
+    }
+    
+    .random-select-section .random-btn {
+        width: 100%;
+        font-size: 1.2em;
+        padding: 15px 30px;
     }
     
     .action-buttons {

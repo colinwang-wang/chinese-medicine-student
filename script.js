@@ -331,24 +331,90 @@ function startGame(herb) {
 
 // 随机选择中药材
 function randomSelectHerb() {
-    // 添加旋转动画效果
+    // 禁用按钮，防止重复点击
     const randomBtn = document.querySelector('.random-btn');
-    randomBtn.style.animation = 'none';
-    setTimeout(() => {
-        randomBtn.style.animation = 'spin 0.5s ease-out';
-    }, 10);
+    randomBtn.disabled = true;
+    randomBtn.style.opacity = '0.6';
     
-    // 随机选择一个中药材
-    const randomIndex = Math.floor(Math.random() * herbsData.length);
-    const randomHerb = herbsData[randomIndex];
+    // 获取所有中药材卡片
+    const herbCards = document.querySelectorAll('.herb-card');
     
     // 播放音效
     playSound('pick');
     
-    // 延迟一下，让动画效果更明显
-    setTimeout(() => {
-        startGame(randomHerb);
-    }, 500);
+    // 轮转动画参数
+    let currentIndex = 0;
+    let speed = 100; // 初始速度（毫秒）
+    let rounds = 0; // 轮转圈数
+    const maxRounds = 3; // 最多转3圈
+    const totalSteps = herbsData.length * maxRounds; // 总步数
+    let step = 0;
+    
+    // 最终选择的索引
+    const finalIndex = Math.floor(Math.random() * herbsData.length);
+    
+    // 轮转函数
+    function highlightNext() {
+        // 移除上一个高亮
+        herbCards.forEach(card => card.classList.remove('random-highlight'));
+        
+        // 添加当前高亮
+        if (herbCards[currentIndex]) {
+            herbCards[currentIndex].classList.add('random-highlight');
+            herbCards[currentIndex].scrollIntoView({ 
+                behavior: 'smooth', 
+                block: 'nearest' 
+            });
+        }
+        
+        // 播放轻微音效
+        if (step % 3 === 0) {
+            playSound('pick');
+        }
+        
+        step++;
+        currentIndex = (currentIndex + 1) % herbsData.length;
+        
+        // 如果完成了一圈
+        if (currentIndex === 0) {
+            rounds++;
+        }
+        
+        // 逐渐减速
+        if (rounds >= maxRounds - 1) {
+            speed += 50; // 最后一圈明显减速
+        } else if (rounds >= maxRounds - 2) {
+            speed += 20; // 倒数第二圈开始减速
+        }
+        
+        // 判断是否结束
+        if (rounds >= maxRounds && currentIndex === finalIndex) {
+            // 结束动画
+            setTimeout(() => {
+                herbCards.forEach(card => card.classList.remove('random-highlight'));
+                herbCards[finalIndex].classList.add('random-highlight');
+                
+                // 播放成功音效
+                playSound('correct');
+                
+                // 延迟后跳转
+                setTimeout(() => {
+                    herbCards[finalIndex].classList.remove('random-highlight');
+                    startGame(herbsData[finalIndex]);
+                    
+                    // 恢复按钮
+                    randomBtn.disabled = false;
+                    randomBtn.style.opacity = '1';
+                }, 800);
+            }, 200);
+        } else {
+            // 继续轮转
+            setTimeout(highlightNext, speed);
+        }
+    }
+    
+    // 开始轮转
+    highlightNext();
 }
 
 // 从难度选择返回主菜单
