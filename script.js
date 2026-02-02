@@ -329,6 +329,28 @@ function startGame(herb) {
     playSound('start');
 }
 
+// 随机选择中药材
+function randomSelectHerb() {
+    // 添加旋转动画效果
+    const randomBtn = document.querySelector('.random-btn');
+    randomBtn.style.animation = 'none';
+    setTimeout(() => {
+        randomBtn.style.animation = 'spin 0.5s ease-out';
+    }, 10);
+    
+    // 随机选择一个中药材
+    const randomIndex = Math.floor(Math.random() * herbsData.length);
+    const randomHerb = herbsData[randomIndex];
+    
+    // 播放音效
+    playSound('pick');
+    
+    // 延迟一下，让动画效果更明显
+    setTimeout(() => {
+        startGame(randomHerb);
+    }, 500);
+}
+
 // 从难度选择返回主菜单
 function backToMenuFromDifficulty() {
     document.getElementById('difficultyContent').classList.add('hidden');
