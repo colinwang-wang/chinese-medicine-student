@@ -342,12 +342,11 @@ function randomSelectHerb() {
     // 播放音效
     playSound('pick');
     
-    // 轮转动画参数
+    // 轮转动画参数 - 优化为2秒完成
     let currentIndex = 0;
-    let speed = 100; // 初始速度（毫秒）
+    let speed = 50; // 初始速度（毫秒）- 更快
     let rounds = 0; // 轮转圈数
-    const maxRounds = 3; // 最多转3圈
-    const totalSteps = herbsData.length * maxRounds; // 总步数
+    const maxRounds = 2; // 只转2圈
     let step = 0;
     
     // 最终选择的索引
@@ -367,8 +366,8 @@ function randomSelectHerb() {
             });
         }
         
-        // 播放轻微音效
-        if (step % 3 === 0) {
+        // 播放轻微音效（减少频率）
+        if (step % 5 === 0) {
             playSound('pick');
         }
         
@@ -382,9 +381,7 @@ function randomSelectHerb() {
         
         // 逐渐减速
         if (rounds >= maxRounds - 1) {
-            speed += 50; // 最后一圈明显减速
-        } else if (rounds >= maxRounds - 2) {
-            speed += 20; // 倒数第二圈开始减速
+            speed += 30; // 最后一圈减速
         }
         
         // 判断是否结束
@@ -397,7 +394,7 @@ function randomSelectHerb() {
                 // 播放成功音效
                 playSound('correct');
                 
-                // 延迟后跳转
+                // 延迟后跳转（缩短到0.5秒）
                 setTimeout(() => {
                     herbCards[finalIndex].classList.remove('random-highlight');
                     startGame(herbsData[finalIndex]);
@@ -405,8 +402,8 @@ function randomSelectHerb() {
                     // 恢复按钮
                     randomBtn.disabled = false;
                     randomBtn.style.opacity = '1';
-                }, 800);
-            }, 200);
+                }, 500);
+            }, 100);
         } else {
             // 继续轮转
             setTimeout(highlightNext, speed);
