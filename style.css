@@ -43,16 +43,16 @@ body {
 .header {
     background: white;
     border-radius: 20px;
-    padding: 20px 30px;
-    margin-bottom: 20px;
+    padding: 15px 20px;
+    margin-bottom: 15px;
     box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
 }
 
 .title {
-    font-size: 2.5em;
+    font-size: 2em;
     color: #4CAF50;
     text-align: center;
-    margin-bottom: 15px;
+    margin-bottom: 10px;
     text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
 }
 
@@ -66,30 +66,30 @@ body {
 
 .badge-display {
     background: linear-gradient(135deg, #FFD700, #FFA500);
-    padding: 10px 20px;
-    border-radius: 25px;
+    padding: 8px 15px;
+    border-radius: 20px;
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 8px;
     box-shadow: 0 4px 10px rgba(255, 165, 0, 0.3);
 }
 
 .badge-icon {
-    font-size: 1.5em;
+    font-size: 1.2em;
 }
 
 .badge-text {
     color: white;
     font-weight: bold;
-    font-size: 1.1em;
+    font-size: 0.95em;
 }
 
 .progress-display {
     background: #2196F3;
     color: white;
-    padding: 10px 20px;
-    border-radius: 25px;
-    font-size: 1.1em;
+    padding: 8px 15px;
+    border-radius: 20px;
+    font-size: 0.95em;
     box-shadow: 0 4px 10px rgba(33, 150, 243, 0.3);
 }
 
@@ -97,44 +97,44 @@ body {
 .main-content, .game-content, .knowledge-content {
     background: white;
     border-radius: 20px;
-    padding: 30px;
+    padding: 20px;
     box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
 }
 
 .welcome-section {
     text-align: center;
-    margin-bottom: 30px;
+    margin-bottom: 20px;
 }
 
 .welcome-section h2 {
     color: #4CAF50;
-    font-size: 2em;
-    margin-bottom: 10px;
+    font-size: 1.5em;
+    margin-bottom: 8px;
 }
 
 .pinyin {
     color: #999;
-    font-size: 0.9em;
-    margin-bottom: 10px;
+    font-size: 0.85em;
+    margin-bottom: 8px;
 }
 
 .intro {
     color: #666;
-    font-size: 1.2em;
+    font-size: 1em;
 }
 
 /* 随机选择区域 */
 .random-select-section {
     text-align: center;
-    margin: 30px 0;
+    margin: 15px 0;
 }
 
 .random-select-section .random-btn {
     background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
     box-shadow: 0 6px 15px rgba(245, 87, 108, 0.4);
     animation: pulse 2s ease-in-out infinite;
-    font-size: 1.4em;
-    padding: 18px 50px;
+    font-size: 1.1em;
+    padding: 12px 35px;
 }
 
 .random-select-section .random-btn:hover {
@@ -145,15 +145,15 @@ body {
 /* 中药材网格 */
 .herb-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-    gap: 20px;
-    margin-bottom: 30px;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 12px;
+    margin-bottom: 20px;
 }
 
 .herb-card {
     background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
-    border-radius: 15px;
-    padding: 20px;
+    border-radius: 12px;
+    padding: 12px;
     text-align: center;
     cursor: pointer;
     transition: all 0.3s ease;
@@ -211,31 +211,31 @@ body {
 }
 
 .herb-icon {
-    font-size: 4em;
-    margin-bottom: 10px;
+    font-size: 2.5em;
+    margin-bottom: 6px;
 }
 
 .herb-card h3 {
     color: #333;
-    font-size: 1.5em;
-    margin-bottom: 5px;
+    font-size: 1.1em;
+    margin-bottom: 3px;
 }
 
 .herb-card .pinyin {
-    font-size: 0.85em;
+    font-size: 0.75em;
     color: #666;
-    margin-bottom: 10px;
+    margin-bottom: 6px;
 }
 
 .herb-card p {
     color: #666;
-    font-size: 0.95em;
+    font-size: 0.85em;
 }
 
 /* 大按钮 */
 .action-buttons {
     display: flex;
-    gap: 20px;
+    gap: 15px;
     justify-content: center;
     flex-wrap: wrap;
 }
@@ -244,14 +244,14 @@ body {
     background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
     color: white;
     border: none;
-    padding: 15px 40px;
-    font-size: 1.3em;
+    padding: 12px 30px;
+    font-size: 1.1em;
     border-radius: 50px;
     cursor: pointer;
     transition: all 0.3s ease;
     box-shadow: 0 6px 15px rgba(102, 126, 234, 0.4);
     font-weight: bold;
-    min-width: 200px;
+    min-width: 180px;
 }
 
 .big-button:hover {
@@ -707,10 +707,54 @@ body {
 @media (min-width: 768px) and (max-width: 1024px) {
     .container {
         max-width: 95%;
+        padding: 15px;
+    }
+    
+    .header {
+        padding: 12px 20px;
+        margin-bottom: 12px;
+    }
+    
+    .title {
+        font-size: 1.8em;
     }
     
     .herb-grid {
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns: repeat(4, 1fr);
+        gap: 10px;
+    }
+    
+    .herb-card {
+        padding: 10px;
+    }
+    
+    .herb-icon {
+        font-size: 2em;
+    }
+    
+    .herb-card h3 {
+        font-size: 1em;
+    }
+    
+    .herb-card p {
+        font-size: 0.8em;
+    }
+    
+    .welcome-section {
+        margin-bottom: 15px;
+    }
+    
+    .welcome-section h2 {
+        font-size: 1.3em;
+    }
+    
+    .random-select-section {
+        margin: 12px 0;
+    }
+    
+    .random-select-section .random-btn {
+        font-size: 1em;
+        padding: 10px 25px;
     }
     
     .difficulty-grid {
@@ -741,7 +785,7 @@ body {
 /* 大屏幕优化 */
 @media (min-width: 1025px) {
     .herb-grid {
-        grid-template-columns: repeat(3, 1fr);
+        grid-template-columns: repeat(5, 1fr);
     }
     
     .difficulty-grid {
