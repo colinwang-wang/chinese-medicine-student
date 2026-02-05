@@ -10,7 +10,7 @@ const herbsData = [
         effect: '枸杞可以保护眼睛，让我们的眼睛更明亮！还能让身体更健康哦～',
         funFact: '枸杞是宁夏的特产，小小的红果子营养可丰富啦！',
         animation: '👀✨',
-        imageUrl: 'images/gouqi.jpg'
+        imageUrl: 'images/枸杞.jpg'
     },
     {
         id: 2,
@@ -22,7 +22,7 @@ const herbsData = [
         effect: '菊花茶可以帮助我们清热降火，夏天喝特别舒服！',
         funFact: '菊花不仅可以泡茶，还可以做成美丽的花茶呢！',
         animation: '🌸💧',
-        imageUrl: 'images/juhua.jpg'
+        imageUrl: 'images/菊花.jpg'
     },
     {
         id: 3,
@@ -34,7 +34,7 @@ const herbsData = [
         effect: '金银花可以帮助我们预防感冒，是天然的保护伞！',
         funFact: '金银花刚开是白色的，后来变成金黄色，所以叫金银花！',
         animation: '🛡️🌿',
-        imageUrl: 'images/jinyinhua.jpg'
+        imageUrl: 'images/金银花.jpg'
     },
     {
         id: 4,
@@ -46,7 +46,7 @@ const herbsData = [
         effect: '陈皮可以帮助消化，吃饭不香的时候可以用它哦！',
         funFact: '陈皮是晒干的橘子皮，放得越久越好，就像陈年老酒！',
         animation: '🍽️😋',
-        imageUrl: 'images/chenpi.jpg'
+        imageUrl: 'images/陈皮.jpg'
     },
     {
         id: 5,
@@ -58,7 +58,7 @@ const herbsData = [
         effect: '甘草味道甜甜的，可以让其他中药更好喝，还能止咳！',
         funFact: '甘草被称为"中药之王"，很多中药方子里都有它！',
         animation: '👑🌿',
-        imageUrl: 'images/gancao.jpg'
+        imageUrl: 'images/甘草.jpg'
     },
     {
         id: 6,
@@ -70,7 +70,7 @@ const herbsData = [
         effect: '红枣可以补充营养，让我们的脸色红润有光泽！',
         funFact: '每天吃三颗枣，一辈子不显老！红枣是天然的营养品！',
         animation: '❤️💪',
-        imageUrl: 'images/hongzao.jpg'
+        imageUrl: 'images/大枣.jpg'
     },
     {
         id: 7,
@@ -82,7 +82,7 @@ const herbsData = [
         effect: '人参可以增强体力，让我们精神饱满，充满活力！',
         funFact: '人参生长很慢，要长很多年才能用，所以特别珍贵！',
         animation: '💪⚡',
-        imageUrl: 'images/renshen.jpg'
+        imageUrl: 'images/人参.jpg'
     },
     {
         id: 8,
@@ -94,7 +94,7 @@ const herbsData = [
         effect: '当归可以补血养血，让我们的血液更健康！',
         funFact: '当归的名字很有意思，意思是"应当归来"，寓意很美好！',
         animation: '💝🩸',
-        imageUrl: 'images/danggui.jpg'
+        imageUrl: 'images/当归.jpg'
     },
     {
         id: 9,
@@ -106,7 +106,7 @@ const herbsData = [
         effect: '黄芪可以增强免疫力，帮助我们少生病！',
         funFact: '黄芪是补气的好药材，经常被用来煲汤喝！',
         animation: '🛡️💪',
-        imageUrl: 'images/huangqi.jpg'
+        imageUrl: 'images/黄芪.jpg'
     },
     {
         id: 10,
@@ -118,7 +118,7 @@ const herbsData = [
         effect: '山楂可以帮助消化，吃多了不舒服时可以吃点山楂！',
         funFact: '山楂做成的冰糖葫芦又好吃又能帮助消化！',
         animation: '🍽️😊',
-        imageUrl: 'images/shanzha.jpg'
+        imageUrl: 'images/山楂.jpg'
     },
     {
         id: 11,
@@ -130,7 +130,7 @@ const herbsData = [
         effect: '薏米可以去除身体里的湿气，让我们更轻松！',
         funFact: '薏米煮粥特别好吃，还能让皮肤变得更好！',
         animation: '💧✨',
-        imageUrl: 'images/yimi.jpg'
+        imageUrl: 'images/薏苡仁.jpg'
     },
     {
         id: 12,
@@ -142,7 +142,7 @@ const herbsData = [
         effect: '莲子可以帮助我们睡得更香，让心情更平静！',
         funFact: '莲子是荷花的种子，长在美丽的莲蓬里！',
         animation: '😴💤',
-        imageUrl: 'images/lianzi.jpg'
+        imageUrl: 'images/莲子.jpg'
     },
     {
         id: 13,
@@ -154,7 +154,7 @@ const herbsData = [
         effect: '百合可以润肺止咳，嗓子不舒服时很有用！',
         funFact: '百合花很漂亮，百合的根茎也是很好的药材！',
         animation: '🫁💨',
-        imageUrl: 'images/baihe.jpg'
+        imageUrl: 'images/百合.jpg'
     },
     {
         id: 14,
@@ -166,7 +166,7 @@ const herbsData = [
         effect: '桂圆可以补血养心，让我们睡得更好！',
         funFact: '桂圆就是龙眼晒干后的样子，甜甜的很好吃！',
         animation: '😴❤️',
-        imageUrl: 'images/guiyuan.jpg'
+        imageUrl: 'images/桂圆.jpg'
     },
     {
         id: 15,
@@ -178,7 +178,7 @@ const herbsData = [
         effect: '茯苓可以健脾胃，帮助身体排出多余的水分！',
         funFact: '茯苓长在松树根下，是一种很神奇的菌类！',
         animation: '🌲💧',
-        imageUrl: 'images/fuling.jpg'
+        imageUrl: 'images/茯苓.jpg'
     },
     {
         id: 16,
@@ -190,7 +190,7 @@ const herbsData = [
         effect: '山药可以健脾胃，帮助我们更好地吸收营养！',
         funFact: '山药既是药材也是食材，可以炒菜也可以煮粥！',
         animation: '🍽️💪',
-        imageUrl: 'images/shanyao.jpg'
+        imageUrl: 'images/山药.jpg'
     },
     {
         id: 17,
@@ -202,7 +202,7 @@ const herbsData = [
         effect: '薄荷可以清热解暑，让我们感觉凉爽舒服！',
         funFact: '薄荷的味道很特别，牙膏和口香糖里常常有薄荷味！',
         animation: '❄️😌',
-        imageUrl: 'images/bohe.jpg'
+        imageUrl: 'images/薄荷.jpg'
     },
     {
         id: 18,
@@ -214,7 +214,7 @@ const herbsData = [
         effect: '玫瑰花可以让心情变好，还能让皮肤更漂亮！',
         funFact: '玫瑰花不仅好看，泡茶喝还有淡淡的香味！',
         animation: '😊🌸',
-        imageUrl: 'images/meiguihua.jpg'
+        imageUrl: 'images/玫瑰花.jpg'
     },
     {
         id: 19,
@@ -226,7 +226,7 @@ const herbsData = [
         effect: '桑葚可以补血养肝，让头发更乌黑！',
         funFact: '桑葚是桑树的果实，小时候很多人爬树摘桑葚吃！',
         animation: '💜💪',
-        imageUrl: 'images/sangshen.jpg'
+        imageUrl: 'images/桑葚.jpg'
     },
     {
         id: 20,
@@ -238,7 +238,7 @@ const herbsData = [
         effect: '罗汉果可以润肺止咳，嗓子疼的时候喝很舒服！',
         funFact: '罗汉果特别甜，但是不会让人发胖，是天然的甜味剂！',
         animation: '🫁✨',
-        imageUrl: 'images/luohanguo.jpg'
+        imageUrl: 'images/罗汉果.jpg'
     }
 ];
 
