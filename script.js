@@ -1,4 +1,4 @@
-// 中药材数据库
+// 中药材数据库（根据images文件夹中的实际图片生成）
 const herbsData = [
     {
         id: 1,
@@ -62,13 +62,13 @@ const herbsData = [
     },
     {
         id: 6,
-        name: '红枣',
-        pinyin: 'hóng zǎo',
+        name: '大枣',
+        pinyin: 'dà zǎo',
         icon: '🫘',
         color: '#C44569',
         description: '补血养颜的红果果',
-        effect: '红枣可以补充营养，让我们的脸色红润有光泽！',
-        funFact: '每天吃三颗枣，一辈子不显老！红枣是天然的营养品！',
+        effect: '大枣可以补充营养，让我们的脸色红润有光泽！',
+        funFact: '每天吃三颗枣，一辈子不显老！大枣是天然的营养品！',
         animation: '❤️💪',
         imageUrl: 'images/大枣.jpg'
     },
@@ -122,13 +122,13 @@ const herbsData = [
     },
     {
         id: 11,
-        name: '薏米',
-        pinyin: 'yì mǐ',
+        name: '薏苡仁',
+        pinyin: 'yì yǐ rén',
         icon: '⚪',
         color: '#F5E6D3',
         description: '健脾祛湿的白色小粒',
-        effect: '薏米可以去除身体里的湿气，让我们更轻松！',
-        funFact: '薏米煮粥特别好吃，还能让皮肤变得更好！',
+        effect: '薏苡仁可以去除身体里的湿气，让我们更轻松！',
+        funFact: '薏苡仁煮粥特别好吃，还能让皮肤变得更好！',
         animation: '💧✨',
         imageUrl: 'images/薏苡仁.jpg'
     },
