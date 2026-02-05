@@ -1,151 +1,19 @@
-// 中药材数据库（根据images文件夹中的实际图片生成）
+// 中药材数据库（根据images文件夹中的21张图片生成）
 const herbsData = [
     {
         id: 1,
-        name: '枸杞',
-        pinyin: 'gǒu qǐ',
-        icon: '🔴',
-        color: '#FF6B6B',
-        description: '明目养肝的小红果',
-        effect: '枸杞可以保护眼睛，让我们的眼睛更明亮！还能让身体更健康哦～',
-        funFact: '枸杞是宁夏的特产，小小的红果子营养可丰富啦！',
-        animation: '👀✨',
-        imageUrl: 'images/枸杞.jpg'
+        name: '白芷',
+        pinyin: 'bái zhǐ',
+        icon: '🌿',
+        color: '#E8F5E9',
+        description: '祛风解表的白色根茎',
+        effect: '白芷可以缓解头痛，还能美白肌肤哦！',
+        funFact: '白芷是很多美容方子里的重要成分，古代美女都用它！',
+        animation: '💆‍♀️✨',
+        imageUrl: 'images/白芷.jpg'
     },
     {
         id: 2,
-        name: '菊花',
-        pinyin: 'jú huā',
-        icon: '🌼',
-        color: '#FFD93D',
-        description: '清热降火的小黄花',
-        effect: '菊花茶可以帮助我们清热降火，夏天喝特别舒服！',
-        funFact: '菊花不仅可以泡茶，还可以做成美丽的花茶呢！',
-        animation: '🌸💧',
-        imageUrl: 'images/菊花.jpg'
-    },
-    {
-        id: 3,
-        name: '金银花',
-        pinyin: 'jīn yín huā',
-        icon: '🌺',
-        color: '#95E1D3',
-        description: '清热解毒的双色花',
-        effect: '金银花可以帮助我们预防感冒，是天然的保护伞！',
-        funFact: '金银花刚开是白色的，后来变成金黄色，所以叫金银花！',
-        animation: '🛡️🌿',
-        imageUrl: 'images/金银花.jpg'
-    },
-    {
-        id: 4,
-        name: '陈皮',
-        pinyin: 'chén pí',
-        icon: '🍊',
-        color: '#FFA500',
-        description: '健脾开胃的橘子皮',
-        effect: '陈皮可以帮助消化，吃饭不香的时候可以用它哦！',
-        funFact: '陈皮是晒干的橘子皮，放得越久越好，就像陈年老酒！',
-        animation: '🍽️😋',
-        imageUrl: 'images/陈皮.jpg'
-    },
-    {
-        id: 5,
-        name: '甘草',
-        pinyin: 'gān cǎo',
-        icon: '🌱',
-        color: '#8BC34A',
-        description: '调和百药的甜草根',
-        effect: '甘草味道甜甜的，可以让其他中药更好喝，还能止咳！',
-        funFact: '甘草被称为"中药之王"，很多中药方子里都有它！',
-        animation: '👑🌿',
-        imageUrl: 'images/甘草.jpg'
-    },
-    {
-        id: 6,
-        name: '大枣',
-        pinyin: 'dà zǎo',
-        icon: '🫘',
-        color: '#C44569',
-        description: '补血养颜的红果果',
-        effect: '大枣可以补充营养，让我们的脸色红润有光泽！',
-        funFact: '每天吃三颗枣，一辈子不显老！大枣是天然的营养品！',
-        animation: '❤️💪',
-        imageUrl: 'images/大枣.jpg'
-    },
-    {
-        id: 7,
-        name: '人参',
-        pinyin: 'rén shēn',
-        icon: '🌿',
-        color: '#D4A574',
-        description: '大补元气的百草之王',
-        effect: '人参可以增强体力，让我们精神饱满，充满活力！',
-        funFact: '人参生长很慢，要长很多年才能用，所以特别珍贵！',
-        animation: '💪⚡',
-        imageUrl: 'images/人参.jpg'
-    },
-    {
-        id: 8,
-        name: '当归',
-        pinyin: 'dāng guī',
-        icon: '🌾',
-        color: '#B8956A',
-        description: '补血活血的女性之友',
-        effect: '当归可以补血养血，让我们的血液更健康！',
-        funFact: '当归的名字很有意思，意思是"应当归来"，寓意很美好！',
-        animation: '💝🩸',
-        imageUrl: 'images/当归.jpg'
-    },
-    {
-        id: 9,
-        name: '黄芪',
-        pinyin: 'huáng qí',
-        icon: '🟡',
-        color: '#E8C547',
-        description: '补气固表的防护卫士',
-        effect: '黄芪可以增强免疫力，帮助我们少生病！',
-        funFact: '黄芪是补气的好药材，经常被用来煲汤喝！',
-        animation: '🛡️💪',
-        imageUrl: 'images/黄芪.jpg'
-    },
-    {
-        id: 10,
-        name: '山楂',
-        pinyin: 'shān zhā',
-        icon: '🔴',
-        color: '#E74C3C',
-        description: '消食化积的酸甜果',
-        effect: '山楂可以帮助消化，吃多了不舒服时可以吃点山楂！',
-        funFact: '山楂做成的冰糖葫芦又好吃又能帮助消化！',
-        animation: '🍽️😊',
-        imageUrl: 'images/山楂.jpg'
-    },
-    {
-        id: 11,
-        name: '薏苡仁',
-        pinyin: 'yì yǐ rén',
-        icon: '⚪',
-        color: '#F5E6D3',
-        description: '健脾祛湿的白色小粒',
-        effect: '薏苡仁可以去除身体里的湿气，让我们更轻松！',
-        funFact: '薏苡仁煮粥特别好吃，还能让皮肤变得更好！',
-        animation: '💧✨',
-        imageUrl: 'images/薏苡仁.jpg'
-    },
-    {
-        id: 12,
-        name: '莲子',
-        pinyin: 'lián zǐ',
-        icon: '🟢',
-        color: '#A8D5BA',
-        description: '养心安神的莲花种子',
-        effect: '莲子可以帮助我们睡得更香，让心情更平静！',
-        funFact: '莲子是荷花的种子，长在美丽的莲蓬里！',
-        animation: '😴💤',
-        imageUrl: 'images/莲子.jpg'
-    },
-    {
-        id: 13,
         name: '百合',
         pinyin: 'bǎi hé',
         icon: '🤍',
@@ -157,19 +25,55 @@ const herbsData = [
         imageUrl: 'images/百合.jpg'
     },
     {
-        id: 14,
-        name: '桂圆',
-        pinyin: 'guì yuán',
-        icon: '🟤',
-        color: '#8B4513',
-        description: '补血安神的龙眼干',
-        effect: '桂圆可以补血养心，让我们睡得更好！',
-        funFact: '桂圆就是龙眼晒干后的样子，甜甜的很好吃！',
-        animation: '😴❤️',
-        imageUrl: 'images/桂圆.jpg'
+        id: 3,
+        name: '陈皮',
+        pinyin: 'chén pí',
+        icon: '🍊',
+        color: '#FFA500',
+        description: '健脾开胃的橘子皮',
+        effect: '陈皮可以帮助消化，吃饭不香的时候可以用它哦！',
+        funFact: '陈皮是晒干的橘子皮，放得越久越好，就像陈年老酒！',
+        animation: '🍽️😋',
+        imageUrl: 'images/陈皮.jpg'
     },
     {
-        id: 15,
+        id: 4,
+        name: '大枣',
+        pinyin: 'dà zǎo',
+        icon: '🫘',
+        color: '#C44569',
+        description: '补血养颜的红果果',
+        effect: '大枣可以补充营养，让我们的脸色红润有光泽！',
+        funFact: '每天吃三颗枣，一辈子不显老！大枣是天然的营养品！',
+        animation: '❤️💪',
+        imageUrl: 'images/大枣.jpg'
+    },
+    {
+        id: 5,
+        name: '淡竹叶',
+        pinyin: 'dàn zhú yè',
+        icon: '🎋',
+        color: '#81C784',
+        description: '清热除烦的竹叶',
+        effect: '淡竹叶可以清心火，让我们心情平静！',
+        funFact: '淡竹叶是竹子的叶子，清香怡人，夏天喝特别舒服！',
+        animation: '🧘‍♀️💚',
+        imageUrl: 'images/淡竹叶.jpg'
+    },
+    {
+        id: 6,
+        name: '佛手',
+        pinyin: 'fó shǒu',
+        icon: '🙏',
+        color: '#FFD54F',
+        description: '理气化痰的佛手柑',
+        effect: '佛手可以疏肝理气，让我们心情舒畅！',
+        funFact: '佛手的形状像佛祖的手，所以叫佛手，香气特别好闻！',
+        animation: '😌🌸',
+        imageUrl: 'images/佛手.jpg'
+    },
+    {
+        id: 7,
         name: '茯苓',
         pinyin: 'fú líng',
         icon: '⚪',
@@ -181,7 +85,127 @@ const herbsData = [
         imageUrl: 'images/茯苓.jpg'
     },
     {
+        id: 8,
+        name: '鸡内金',
+        pinyin: 'jī nèi jīn',
+        icon: '🐔',
+        color: '#FFA726',
+        description: '消食化积的鸡胃内膜',
+        effect: '鸡内金可以帮助消化，特别适合吃多了的时候！',
+        funFact: '鸡内金是鸡胃里的一层膜，虽然小小的，但消食能力很强！',
+        animation: '🍽️💪',
+        imageUrl: 'images/鸡内金.jpg'
+    },
+    {
+        id: 9,
+        name: '金银花',
+        pinyin: 'jīn yín huā',
+        icon: '🌺',
+        color: '#95E1D3',
+        description: '清热解毒的双色花',
+        effect: '金银花可以帮助我们预防感冒，是天然的保护伞！',
+        funFact: '金银花刚开是白色的，后来变成金黄色，所以叫金银花！',
+        animation: '🛡️🌿',
+        imageUrl: 'images/金银花.jpg'
+    },
+    {
+        id: 10,
+        name: '莱菔子',
+        pinyin: 'lái fú zǐ',
+        icon: '🌱',
+        color: '#8D6E63',
+        description: '消食除胀的萝卜籽',
+        effect: '莱菔子可以帮助消化，肚子胀的时候很有用！',
+        funFact: '莱菔子就是萝卜的种子，小小的种子有大大的能量！',
+        animation: '🫄✨',
+        imageUrl: 'images/莱菔子.jpg'
+    },
+    {
+        id: 11,
+        name: '麦芽',
+        pinyin: 'mài yá',
+        icon: '🌾',
+        color: '#D4A574',
+        description: '消食健胃的发芽麦子',
+        effect: '麦芽可以帮助消化，还能增进食欲！',
+        funFact: '麦芽是大麦发芽后晒干的，香香的很好闻！',
+        animation: '🍞😋',
+        imageUrl: 'images/麦芽.jpg'
+    },
+    {
+        id: 12,
+        name: '南杏仁',
+        pinyin: 'nán xìng rén',
+        icon: '🥜',
+        color: '#BCAAA4',
+        description: '润肺止咳的杏仁',
+        effect: '南杏仁可以润肺，咳嗽的时候喝杏仁茶很舒服！',
+        funFact: '南杏仁味道甜甜的，可以做成好吃的杏仁露！',
+        animation: '🫁💨',
+        imageUrl: 'images/南杏仁.jpg'
+    },
+    {
+        id: 13,
+        name: '胖大海',
+        pinyin: 'pàng dà hǎi',
+        icon: '🌊',
+        color: '#4FC3F7',
+        description: '清咽利喉的神奇种子',
+        effect: '胖大海可以保护嗓子，老师和歌手都喜欢用它！',
+        funFact: '胖大海泡水后会变得很大很大，像海绵一样神奇！',
+        animation: '🎤✨',
+        imageUrl: 'images/胖大海.jpg'
+    },
+    {
+        id: 14,
+        name: '蒲公英',
+        pinyin: 'pú gōng yīng',
+        icon: '🌼',
+        color: '#FFF59D',
+        description: '清热解毒的小黄花',
+        effect: '蒲公英可以清热解毒，还能保护肝脏！',
+        funFact: '蒲公英的种子会随风飘散，像小降落伞一样！',
+        animation: '🪂💛',
+        imageUrl: 'images/蒲公英.jpg'
+    },
+    {
+        id: 15,
+        name: '芡实',
+        pinyin: 'qiàn shí',
+        icon: '⚪',
+        color: '#E0E0E0',
+        description: '健脾止泻的水中珍珠',
+        effect: '芡实可以健脾胃，让我们的身体更强壮！',
+        funFact: '芡实长在水里，圆圆的像珍珠，营养很丰富！',
+        animation: '💎💪',
+        imageUrl: 'images/芡实.jpg'
+    },
+    {
         id: 16,
+        name: '肉桂',
+        pinyin: 'ròu guì',
+        icon: '🌳',
+        color: '#8D6E63',
+        description: '温阳散寒的桂树皮',
+        effect: '肉桂可以温暖身体，冬天喝肉桂茶特别舒服！',
+        funFact: '肉桂就是桂树的树皮，香香的，做菜也常用到！',
+        animation: '🔥☕',
+        imageUrl: 'images/肉桂.jpg'
+    },
+    {
+        id: 17,
+        name: '桑叶',
+        pinyin: 'sāng yè',
+        icon: '🍃',
+        color: '#66BB6A',
+        description: '清肝明目的桑树叶',
+        effect: '桑叶可以保护眼睛，还能降血糖！',
+        funFact: '桑叶是蚕宝宝最爱吃的食物，对人也很有好处！',
+        animation: '👀🐛',
+        imageUrl: 'images/桑叶.jpg'
+    },
+    {
+        id: 18,
         name: '山药',
         pinyin: 'shān yào',
         icon: '🟫',
@@ -193,52 +217,40 @@ const herbsData = [
         imageUrl: 'images/山药.jpg'
     },
     {
-        id: 17,
-        name: '薄荷',
-        pinyin: 'bò he',
-        icon: '🌿',
-        color: '#98D8C8',
-        description: '清凉解暑的绿色小叶',
-        effect: '薄荷可以清热解暑，让我们感觉凉爽舒服！',
-        funFact: '薄荷的味道很特别，牙膏和口香糖里常常有薄荷味！',
-        animation: '❄️😌',
-        imageUrl: 'images/薄荷.jpg'
-    },
-    {
-        id: 18,
-        name: '玫瑰花',
-        pinyin: 'méi guī huā',
-        icon: '🌹',
-        color: '#E91E63',
-        description: '疏肝解郁的美丽花朵',
-        effect: '玫瑰花可以让心情变好，还能让皮肤更漂亮！',
-        funFact: '玫瑰花不仅好看，泡茶喝还有淡淡的香味！',
-        animation: '😊🌸',
-        imageUrl: 'images/玫瑰花.jpg'
-    },
-    {
         id: 19,
-        name: '桑葚',
-        pinyin: 'sāng shèn',
-        icon: '🫐',
-        color: '#4A148C',
-        description: '滋阴补血的紫黑果',
-        effect: '桑葚可以补血养肝，让头发更乌黑！',
-        funFact: '桑葚是桑树的果实，小时候很多人爬树摘桑葚吃！',
-        animation: '💜💪',
-        imageUrl: 'images/桑葚.jpg'
+        name: '山楂',
+        pinyin: 'shān zhā',
+        icon: '🔴',
+        color: '#E74C3C',
+        description: '消食化积的酸甜果',
+        effect: '山楂可以帮助消化，吃多了不舒服时可以吃点山楂！',
+        funFact: '山楂做成的冰糖葫芦又好吃又能帮助消化！',
+        animation: '🍽️😊',
+        imageUrl: 'images/山楂.jpg'
     },
     {
         id: 20,
-        name: '罗汉果',
-        pinyin: 'luó hàn guǒ',
-        icon: '🟤',
-        color: '#8D6E63',
-        description: '清肺止咳的神仙果',
-        effect: '罗汉果可以润肺止咳，嗓子疼的时候喝很舒服！',
-        funFact: '罗汉果特别甜，但是不会让人发胖，是天然的甜味剂！',
-        animation: '🫁✨',
-        imageUrl: 'images/罗汉果.jpg'
+        name: '薏苡仁',
+        pinyin: 'yì yǐ rén',
+        icon: '⚪',
+        color: '#F5E6D3',
+        description: '健脾祛湿的白色小粒',
+        effect: '薏苡仁可以去除身体里的湿气，让我们更轻松！',
+        funFact: '薏苡仁煮粥特别好吃，还能让皮肤变得更好！',
+        animation: '💧✨',
+        imageUrl: 'images/薏苡仁.jpg'
+    },
+    {
+        id: 21,
+        name: '玉竹',
+        pinyin: 'yù zhú',
+        icon: '🎋',
+        color: '#C5E1A5',
+        description: '养阴润燥的竹根',
+        effect: '玉竹可以滋润身体，让皮肤水润有光泽！',
+        funFact: '玉竹的根茎像竹子一样有节，所以叫玉竹！',
+        animation: '💧✨',
+        imageUrl: 'images/玉竹.jpg'
     }
 ];
 
@@ -951,7 +963,7 @@ function stopTimer() {
 function updateProgress() {
     document.getElementById('completedCount').textContent = gameState.completedHerbs.length;
     
-    // 更新徽章
+    // 更新徽章（21种中药材）
     const badgeText = document.querySelector('.badge-text');
     if (gameState.completedHerbs.length === 0) {
         badgeText.textContent = '小小中医药博士';
@@ -961,7 +973,7 @@ function updateProgress() {
         badgeText.textContent = '中医药小能手';
     } else if (gameState.completedHerbs.length < 15) {
         badgeText.textContent = '中医药小专家';
-    } else if (gameState.completedHerbs.length < 20) {
+    } else if (gameState.completedHerbs.length < 21) {
         badgeText.textContent = '中医药大师';
     } else {
         badgeText.textContent = '中医药小博士 ⭐⭐⭐';
