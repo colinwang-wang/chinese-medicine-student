@@ -504,11 +504,6 @@ function initPuzzle(herb, difficulty) {
                 0, 0, config.pieceWidth, config.pieceHeight
             );
             
-            // 添加边框效果
-            ctx.strokeStyle = 'rgba(255, 255, 255, 0.5)';
-            ctx.lineWidth = 2;
-            ctx.strokeRect(1, 1, config.pieceWidth - 2, config.pieceHeight - 2);
-            
             piece.style.backgroundImage = `url(${pieceCanvas.toDataURL()})`;
             piece.style.backgroundSize = 'cover';
             piece.style.width = config.pieceWidth + 'px';
@@ -534,8 +529,6 @@ function createHerbImage(herb) {
     if (herb.imageUrl) {
         return new Promise((resolve) => {
             const img = new Image();
-            // 本地文件不需要 crossOrigin
-            // img.crossOrigin = 'anonymous';
             
             img.onload = () => {
                 const canvas = document.createElement('canvas');
@@ -543,32 +536,11 @@ function createHerbImage(herb) {
                 canvas.height = 360;
                 const ctx = canvas.getContext('2d');
                 
-                // 绘制图片，填充整个画布
+                // 完全清空画布
+                ctx.clearRect(0, 0, 360, 360);
+                
+                // 只绘制原始图片，不添加任何装饰、边框、文字、遮罩
                 ctx.drawImage(img, 0, 0, 360, 360);
-                
-                // 添加半透明遮罩层，让图片更柔和
-                ctx.fillStyle = 'rgba(255, 255, 255, 0.1)';
-                ctx.fillRect(0, 0, 360, 360);
-                
-                // 添加边框
-                ctx.strokeStyle = herb.color;
-                ctx.lineWidth = 8;
-                ctx.strokeRect(4, 4, 352, 352);
-                
-                // 在底部添加中药材名称标签
-                ctx.fillStyle = 'rgba(0, 0, 0, 0.7)';
-                ctx.fillRect(0, 300, 360, 60);
-                
-                ctx.font = 'bold 36px Microsoft YaHei';
-                ctx.fillStyle = 'white';
-                ctx.textAlign = 'center';
-                ctx.textBaseline = 'middle';
-                ctx.fillText(herb.name, 180, 330);
-                
-                // 添加小图标
-                ctx.font = '40px Arial';
-                ctx.fillText(herb.icon, 60, 330);
-                ctx.fillText(herb.icon, 300, 330);
                 
                 resolve(canvas);
             };
