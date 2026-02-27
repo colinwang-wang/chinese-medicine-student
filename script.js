@@ -829,8 +829,19 @@ function showSuccessModal() {
         <p><strong>小知识：</strong>${herb.funFact}</p>
     `;
     
+    // 显示完成的拼图图片
     const animationContainer = document.getElementById('animationContainer');
-    animationContainer.textContent = herb.animation;
+    animationContainer.innerHTML = ''; // 清空内容
+    
+    // 创建并显示完成的拼图缩略图
+    Promise.resolve(createHerbImage(herb)).then(fullImage => {
+        const img = document.createElement('img');
+        img.src = fullImage.toDataURL();
+        img.style.maxWidth = '100%';
+        img.style.borderRadius = '15px';
+        img.style.boxShadow = '0 4px 15px rgba(0, 0, 0, 0.2)';
+        animationContainer.appendChild(img);
+    });
     
     document.getElementById('successModal').classList.remove('hidden');
     playSound('success');
