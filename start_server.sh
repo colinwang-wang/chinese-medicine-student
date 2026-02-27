@@ -69,5 +69,5 @@ else
     echo "请安装 Python 或使用其他方法："
     echo "1. 安装 Python: https://www.python.org/downloads/"
     echo "2. 使用 VS Code 的 Live Server 插件"
-    echo "3. 直接双击打开 index.html（可能有跨域问题）"
+    echo "3. 直接双击打开 index.html（可能有跨域问题） "
 fi
