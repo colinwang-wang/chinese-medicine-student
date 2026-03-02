@@ -295,6 +295,26 @@ const difficultyConfig = {
         pieceHeight: 120,
         containerWidth: 400,
         containerHeight: 400
+    },
+    expert: {
+        name: '专家',
+        grid: 12,  // 3x4
+        rows: 4,
+        cols: 3,
+        pieceWidth: 100,
+        pieceHeight: 100,
+        containerWidth: 320,
+        containerHeight: 420
+    },
+    master: {
+        name: '大师',
+        grid: 16,  // 4x4
+        rows: 4,
+        cols: 4,
+        pieceWidth: 90,
+        pieceHeight: 90,
+        containerWidth: 380,
+        containerHeight: 380
     }
 };
 

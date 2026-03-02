@@ -371,6 +371,20 @@ body {
     height: 400px;
 }
 
+/* 12宫格 (3x4) - 专家 */
+.puzzle-container.grid-12 {
+    grid-template-columns: repeat(3, 1fr);
+    width: 320px;
+    height: 420px;
+}
+
+/* 16宫格 (4x4) - 大师 */
+.puzzle-container.grid-16 {
+    grid-template-columns: repeat(4, 1fr);
+    width: 380px;
+    height: 380px;
+}
+
 .puzzle-slot {
     background: white;
     border: 2px solid #ddd;
@@ -694,6 +708,16 @@ body {
         height: 300px;
     }
     
+    .puzzle-container.grid-12 {
+        width: 270px;
+        height: 360px;
+    }
+    
+    .puzzle-container.grid-16 {
+        width: 320px;
+        height: 320px;
+    }
+    
     .puzzle-piece {
         width: 90px !important;
         height: 90px !important;
@@ -841,8 +865,8 @@ body {
 
 .difficulty-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-    gap: 20px;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
 }
 
 .difficulty-card {
@@ -872,6 +896,14 @@ body {
 
 .difficulty-card:nth-child(3) {
     background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);
+}
+
+.difficulty-card:nth-child(4) {
+    background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+}
+
+.difficulty-card:nth-child(5) {
+    background: linear-gradient(135deg, #30cfd0 0%, #330867 100%);
 }
 
 .difficulty-icon {
